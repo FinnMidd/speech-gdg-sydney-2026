@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI as a Build Partner: How We Shipped an Award-Winning Website — Finn Middleton</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== THEME: swap these to restyle the deck ===== */
+:root{
+  --ink:#121418;        /* dark background / main text */
+  --paper:#f6f4ef;      /* light background */
+  --accent:#2f5bff;     /* accent */
+  --accent-soft:#e4e9ff;
+  --muted:#6b6f78;
+  --line:#dcd8cf;
+  --warn:#f5a524;       /* placeholder colour */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a0b0d;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.stage{position:absolute;top:50%;left:50%;width:1600px;height:900px;transform-origin:center}
+.slide{position:absolute;inset:0;padding:100px 130px 120px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);color:var(--ink);opacity:0;transition:opacity .45s ease;pointer-events:none;overflow:hidden}
+.slide.active{opacity:1;pointer-events:auto}
+.slide.dark{background:var(--ink);color:var(--paper)}
+.slide.accent{background:var(--accent);color:#fff}
+
+h1,h2,h3,.quote,.lead{font-family:Manrope,sans-serif;letter-spacing:-.025em}
+h1{font-size:112px;font-weight:800;line-height:1.02}
+h2{font-size:76px;font-weight:800;line-height:1.05;margin-bottom:44px}
+h3{font-size:34px;font-weight:700;margin-bottom:14px}
+.lead{font-size:46px;font-weight:700;line-height:1.2;max-width:1250px}
+.sub{font-size:28px;color:var(--muted);margin-top:28px;line-height:1.45}
+.dark .sub{color:#a3a7b0}
+.kicker{font:800 20px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+.dark .kicker{color:#8ea4ff}
+em{font-style:normal;color:var(--accent)}
+.dark em{color:#8ea4ff}
+.label{font:800 17px Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.dark .label{color:#a3a7b0}
+.row{display:flex;gap:48px;align-items:stretch}
+.col{flex:1;min-width:0}
+.mt{margin-top:48px}
+
+/* fragments */
+.frag{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
+.frag.in{opacity:1;transform:none}
+.snap.in{animation:snap .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes snap{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.snap{display:inline-block;color:var(--accent)}
+
+/* placeholders */
+.ph{position:relative;border:3px dashed var(--warn);border-radius:20px;padding:30px 28px 26px;background:repeating-linear-gradient(45deg,rgba(245,165,36,.07) 0 14px,transparent 14px 28px);color:#8a5a00;font-size:23px;line-height:1.45}
+.ph::before{content:"TO FILL";position:absolute;top:-15px;left:22px;background:var(--warn);color:#1a1200;font:800 13px Manrope;letter-spacing:.16em;padding:5px 10px;border-radius:6px}
+.dark .ph,.accent .ph{color:#ffd58a}
+.ph.img{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:10px}
+.ph.img::after{content:"Image";font:700 15px Manrope;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+
+/* components */
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px}
+.card .n{font:800 22px Manrope;color:var(--accent);margin-bottom:18px}
+.card p{font-size:23px;line-height:1.45;color:#3b3f47}
+.chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.chips span{border:2px solid var(--line);border-radius:999px;padding:10px 22px;font:600 21px Inter}
+.arrow{color:var(--accent);font-weight:700}
+.list4 .item{display:flex;align-items:baseline;gap:34px;font:700 58px Manrope;letter-spacing:-.02em;padding:20px 0;border-bottom:2px solid var(--line)}
+.list4 .item:last-child{border-bottom:none}
+.list4 .n{font:800 26px Manrope;color:var(--accent);width:56px}
+.lines div{font:800 84px/1.12 Manrope;letter-spacing:-.025em}
+.sec .num{font:800 300px/.85 Manrope;color:transparent;-webkit-text-stroke:3px #8ea4ff;margin-bottom:30px;letter-spacing:-.04em}
+.sec h1{font-size:96px;max-width:1200px}
+.quote{font-size:74px;font-weight:800;line-height:1.12;max-width:1300px}
+.quote::before{content:"\201C";display:block;font-size:200px;line-height:.6;opacity:.35;margin-bottom:10px}
+.code{background:#16181d;color:#e7e9ee;font:400 22px/1.65 'JetBrains Mono',monospace;border-radius:18px;padding:34px;height:100%}
+.code .c{color:#7d8494}
+.code .ph{color:#ffd58a;font-family:inherit;font-size:20px;margin-top:18px}
+.tag{display:inline-block;font:800 15px Manrope;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:6px;margin-bottom:16px}
+.tag.bad{background:#3a2326;color:#ff9b9b}
+.tag.good{background:#1f2c55;color:#a9bbff}
+.stat .ph{font:800 40px Manrope;text-align:center;padding:36px 20px 28px}
+.stat .label{text-align:center;margin-top:16px}
+.foot{position:absolute;left:130px;right:130px;bottom:42px;display:flex;justify-content:space-between;font:700 15px Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);opacity:.8}
+.dark .foot,.accent .foot{color:rgba(255,255,255,.55)}
+.foot b{color:var(--accent)}
+.dark .foot b,.accent .foot b{color:#fff}
+
+/* title slide */
+.title h1{font-size:100px;max-width:1340px}
+.title .subtitle{font:800 60px/1.15 Manrope;letter-spacing:-.025em;color:#a3a7b0;margin-top:22px;max-width:1340px}
+.speaker{display:flex;align-items:center;gap:22px;margin-top:80px;font:700 32px Manrope;letter-spacing:-.01em}
+.speaker::before{content:"";width:64px;height:4px;background:#8ea4ff;border-radius:2px}
+
+/* baseline vs what you bring */
+.split{display:flex;gap:40px;margin-top:56px;align-items:stretch}
+.split .side{flex:1;min-width:0;border-radius:22px;padding:38px 44px}
+.split .base{background:#ebe8e0;border:3px dashed #b9b5ab}
+.split .bring{background:var(--accent);color:#fff;box-shadow:0 24px 50px -20px rgba(47,91,255,.55)}
+.split .side .label{margin-bottom:10px}
+.split .bring .label{color:rgba(255,255,255,.75)}
+.split .side h3{font:800 44px Manrope;letter-spacing:-.025em;margin-bottom:22px}
+.split .base h3{color:var(--muted)}
+.split ul{list-style:none}
+.split li{font:600 26px Inter;padding:12px 0;border-top:2px solid rgba(0,0,0,.08)}
+.split .bring li{border-top-color:rgba(255,255,255,.22)}
+.split .base li{color:#4c5059}
+
+/* contact cards */
+.contact{display:block;text-decoration:none;color:var(--paper);border:2px solid #2c2f36;border-radius:20px;padding:28px 34px;font:700 32px Manrope;letter-spacing:-.01em;transition:border-color .2s,background .2s}
+.contact:hover{border-color:#8ea4ff;background:rgba(142,164,255,.06)}
+.contact .label{margin-bottom:10px}
+
+/* UI chrome */
+.progress{position:fixed;top:0;left:0;height:4px;background:var(--accent);transition:width .4s ease;z-index:20}
+.controls{position:fixed;bottom:16px;right:18px;display:flex;gap:8px;align-items:center;z-index:20;opacity:.25;transition:opacity .25s}
+.controls:hover{opacity:1}
+.controls button{background:#1b1d22;color:#eee;border:1px solid #33363d;border-radius:10px;padding:8px 14px;font:500 14px Inter;cursor:pointer}
+.counter{color:#9a9da5;font:500 14px Inter;margin-right:6px}
+.notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(16,17,20,.97);border-top:1px solid #2c2f36;padding:20px 6vw 70px;color:#dcdde0;font-size:18px;line-height:1.6;transform:translateY(100%);transition:transform .35s ease;z-index:19}
+.notes.show{transform:none}
+.notes b{color:#8ea4ff;display:block;font:800 12px Manrope;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.help{position:fixed;top:14px;left:16px;color:#55585f;font:500 13px Inter;z-index:20;transition:opacity .4s}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="help" id="help">→ / Space: next · ←: back · N: speaker notes · F: fullscreen</div>
+
+<div class="stage" id="stage">
+
+<!-- ================= TITLE ================= -->
+<section class="slide dark title" data-notes="Title slide. Leave this up while people settle in, then advance to the hook.">
+  <h1>AI as a Build Partner:</h1>
+  <p class="subtitle">How We Shipped an <em>Award-Winning</em> Website</p>
+  <div class="speaker">Finn Middleton</div>
+</section>
+
+<!-- ================= HOOK ================= -->
+<section class="slide" data-notes="Today, AI can build a website like [CLICK FINGERS + press next] this. — The snap is your cue to advance: the word 'this' and the screenshot appear together.">
+  <h1>Today, AI can build<br>a website like <span class="frag snap" data-f="1">this.</span></h1>
+  <div class="ph img frag mt" data-f="1" style="height:330px">Screenshot of the one-prompt website (or switch to a live demo here)</div>
+</section>
+
+<section class="slide" data-notes="It takes one prompt, one message, and AI will hand you a working website. Honestly, anyone in this room could do it — and probably so could anyone's grandparents.">
+  <div class="lines">
+    <div class="frag" data-f="1">One prompt.</div>
+    <div class="frag" data-f="2">One message.</div>
+    <div class="frag" data-f="3"><em>A working website.</em></div>
+  </div>
+  <p class="sub frag" data-f="4">Anyone in this room could do it. (So could your grandparents.)</p>
+</section>
+
+<section class="slide dark" data-notes="So here's what I want to focus on today: when the barrier to entry is so low… how do you build something that stands out? How do you take your work to the next level and make a site that's worthy of winning an award?">
+  <div class="kicker">So here's the question</div>
+  <h2 style="color:#a3a7b0">When the barrier to entry is this low…</h2>
+  <h1 class="frag" data-f="1">how do you build something that <em>stands out?</em></h1>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="slide" data-notes="Hi! I'm Finn. I'm a fullstack developer and project manager at a web development agency called Jala Design.">
+  <div class="row" style="align-items:center">
+    <div class="col">
+      <div class="kicker">Hello</div>
+      <h1>Hi, I'm Finn.</h1>
+      <p class="sub">Fullstack developer / project manager<br>at <strong style="color:var(--ink)">Jala Design</strong></p>
+    </div>
+    <div class="col" style="display:flex;flex-direction:column;gap:28px">
+      <div class="ph img" style="height:250px">Photo: you + your position</div>
+      <div class="ph img" style="height:250px">Photo: Jala Design (team, studio or logo)</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-notes="This talk is specifically about how my team and I won an Australian Web Award for best Australian website in the Health & Wellness sector for 2026 — and how we used AI in that process.">
+  <div class="row" style="align-items:center">
+    <div class="col" style="flex:1.2">
+      <div class="kicker">Australian Web Awards 2026</div>
+      <h2>Best Australian Website<br><em>Health &amp; Wellness</em></h2>
+      <p class="sub">…and how we used AI to get there.</p>
+    </div>
+    <div class="col"><div class="ph img" style="height:440px">Photo of the award</div></div>
+  </div>
+</section>
+
+<!-- ================= CONTEXT ================= -->
+<section class="slide" data-notes="Allow me to introduce you to the website. This is Belongside Families. In 2025, an organisation named Kindred reached out to us and said: 'Hey, we want to rebrand, and make a whole new website while we're at it.' Our team was happy to oblige, and we worked with them through the entire re-design and re-brand process to get to where we are today: the new brand of Belongside Families, and the award-winning website you see before you.">
+  <div class="row" style="align-items:center">
+    <div class="col" style="flex:.85">
+      <div class="kicker">The project</div>
+      <h2 style="margin-bottom:20px">Belongside Families</h2>
+      <div class="chips" style="flex-direction:column;align-items:flex-start">
+        <span>2025 · Kindred reaches out</span>
+        <span class="arrow" style="border:none;padding:0 22px">↓</span>
+        <span>Full rebrand + new website</span>
+        <span class="arrow" style="border:none;padding:0 22px">↓</span>
+        <span style="border-color:var(--accent);color:var(--accent)">Belongside Families · award winner</span>
+      </div>
+    </div>
+    <div class="col" style="flex:1.3"><div class="ph img" style="height:560px">Screenshot: Belongside Families hero section</div></div>
+  </div>
+</section>
+
+<!-- ================= THESIS ================= -->
+<section class="slide dark" data-notes="So how did AI fit into all of this? And how can you use AI to achieve something similar in your own projects? Here's the first thing you need to recognise: AI knows everything there is about the web. It knows the infrastructure behind a website. It knows the frameworks the web is built on. It even knows basic design principles.">
+  <h1 style="margin-bottom:50px">AI knows <em>the web.</em></h1>
+  <div class="lines" style="opacity:.9">
+    <div class="frag" data-f="1" style="font-size:54px">The infrastructure.</div>
+    <div class="frag" data-f="2" style="font-size:54px">The frameworks.</div>
+    <div class="frag" data-f="3" style="font-size:54px">Even basic design principles.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="That means if you want to take a website from the AI baseline to something above it, your job is to supply what AI doesn't know. [Press next to reveal the right column.] On the left is the baseline — what anyone gets from one prompt. On the right is what you bring.">
+  <p class="lead">To get above the AI baseline, your job is to supply what AI <em>doesn't</em> know.</p>
+  <div class="split">
+    <div class="side base">
+      <div class="label">What anyone gets from one prompt</div>
+      <h3>AI Baseline</h3>
+      <ul>
+        <li>The infrastructure</li>
+        <li>The frameworks</li>
+        <li>Basic design principles</li>
+      </ul>
+    </div>
+    <div class="side bring frag" data-f="1">
+      <div class="label">What lifts it above</div>
+      <h3>What you bring ↑</h3>
+      <ul>
+        <li>Your client</li>
+        <li>Your standards</li>
+        <li>Your codebase</li>
+        <li>Your users</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-notes="And over the course of this project, we found four things AI didn't know. [Reveal each one.] It doesn't know your client. It doesn't know your standards. It doesn't know your codebase. It doesn't know your users. Let's walk through the project and I'll show you how each one played out.">
+  <div class="kicker">Four things AI didn't know</div>
+  <div class="list4">
+    <div class="item frag" data-f="1"><span class="n">01</span><span>It doesn't know your <em>client.</em></span></div>
+    <div class="item frag" data-f="2"><span class="n">02</span><span>It doesn't know your <em>standards.</em></span></div>
+    <div class="item frag" data-f="3"><span class="n">03</span><span>It doesn't know your <em>codebase.</em></span></div>
+    <div class="item frag" data-f="4"><span class="n">04</span><span>It doesn't know your <em>users.</em></span></div>
+  </div>
+</section>
+
+<!-- ================= 1. CLIENT ================= -->
+<section class="slide dark sec" data-notes="Section 1: AI doesn't know your client.">
+  <div class="num">01</div>
+  <h1>AI doesn't know your <em>client.</em></h1>
+</section>
+
+<section class="slide" data-notes="AI can tell you what a health and wellness organisation typically looks like. It can't tell you who Kindred is, what their families are going through, or why they needed a new name. [Fill in: what AI did, and what your team/client brought that AI couldn't.]">
+  <p class="lead" style="font-size:42px">AI knows what a health &amp; wellness organisation <em>typically</em> looks like. It doesn't know who Kindred is, what their families are going through, or why they needed a new name.</p>
+  <div class="row mt">
+    <div class="col"><div class="label">What AI did</div><div class="ph" style="height:230px">e.g. summarising stakeholder workshops, competitor audits, research synthesis, naming or tagline brainstorming, tone-of-voice drafts</div></div>
+    <div class="col"><div class="label">What we brought</div><div class="ph" style="height:230px">e.g. conversations with families, staff interviews, knowing which language feels supportive vs clinical</div></div>
+  </div>
+</section>
+
+<section class="slide" data-notes="One concrete moment. [Fill in: an AI-suggested name or tagline next to what you landed on, and why.]">
+  <div class="kicker">One concrete moment</div>
+  <div class="row">
+    <div class="col"><span class="tag bad">AI suggested</span><div class="ph" style="height:260px;font-size:30px">An AI-generated name or tagline option</div></div>
+    <div class="col"><span class="tag good">What we landed on</span><div class="ph" style="height:260px;font-size:30px">The final name / tagline</div></div>
+  </div>
+  <div class="ph mt" style="padding:24px 28px">Why: what the client's story told you that AI couldn't</div>
+</section>
+
+<section class="slide accent" data-notes="Line to land — say it slowly, then pause.">
+  <p class="quote">AI gave us a hundred options. The client's story is what told us which one was right.</p>
+</section>
+
+<!-- ================= 2. STANDARDS ================= -->
+<section class="slide dark sec" data-notes="Section 2: AI doesn't know your standards.">
+  <div class="num">02</div>
+  <h1>AI doesn't know your <em>standards.</em></h1>
+</section>
+
+<section class="slide" data-notes="Ask AI to design a website and you get the average of the internet. That's fine — but 'fine' doesn't win awards.">
+  <p class="lead" style="font-size:60px">Ask AI to design a website and you get <em>the average of the internet.</em></p>
+  <p class="lead frag mt" data-f="1" style="font-size:60px;color:var(--muted)">That's fine. But "fine" doesn't win awards.</p>
+</section>
+
+<section class="slide" data-notes="Remember the website I built in one message at the start? Here it is next to the real thing. [Fill in: walk through two or three specific differences on screen, e.g. typography, imagery, layout, micro-interactions, warmth.]">
+  <div class="row">
+    <div class="col"><span class="tag bad">One prompt</span><div class="ph img" style="height:440px">Screenshot: the one-prompt website from the hook</div></div>
+    <div class="col"><span class="tag good">Belongside Families</span><div class="ph img" style="height:440px">Screenshot: the matching section of the real site</div></div>
+  </div>
+  <div class="ph" style="margin-top:34px;padding:22px 28px">2–3 differences to call out, e.g. typography · imagery · layout · micro-interactions · warmth</div>
+</section>
+
+<section class="slide" data-notes="[Fill in: what AI did in design, and how your team raised the bar — what your standards were, what got rejected and why, who made the final calls.]">
+  <div class="row">
+    <div class="col"><div class="label">What AI did</div><div class="ph" style="height:400px">e.g. moodboard exploration, layout variations, draft copy, placeholder imagery, rapid prototyping</div></div>
+    <div class="col"><div class="label">How we raised the bar</div><div class="ph" style="height:400px">Your team's standards. What got rejected and why. Who made the final calls.</div></div>
+  </div>
+</section>
+
+<section class="slide accent" data-notes="Line to land.">
+  <p class="quote">AI is a fantastic way to see ten options quickly. Taste is knowing which nine to throw away.</p>
+</section>
+
+<!-- ================= 3. CODEBASE ================= -->
+<section class="slide dark sec" data-notes="Section 3: AI doesn't know your codebase.">
+  <div class="num">03</div>
+  <h1>AI doesn't know your <em>codebase.</em></h1>
+</section>
+
+<section class="slide" data-notes="Out of the box, AI writes code that works, but doesn't fit. The difference comes from the context you give it.">
+  <p class="lead" style="font-size:62px">Out of the box, AI writes code that <em>works</em>…</p>
+  <p class="lead frag" data-f="1" style="font-size:62px;margin-top:16px">but doesn't <em>fit.</em></p>
+  <p class="sub frag" data-f="2" style="font-size:32px">The difference is the context you give it.</p>
+</section>
+
+<section class="slide" data-notes="Here are two prompts side by side. [Fill in: a real lazy prompt, and a real context-rich prompt from the project including stack, component library, naming conventions, design tokens and accessibility requirements.]">
+  <div class="row" style="height:560px">
+    <div class="col" style="flex:.8"><span class="tag bad">Vague prompt</span>
+      <div class="code" style="height:500px">
+        <span class="c">// what most people type</span><br>
+        "Build a contact form."
+        <div class="ph">Swap in a real lazy prompt</div>
+      </div>
+    </div>
+    <div class="col frag" data-f="1" style="flex:1.2"><span class="tag good">Context-rich prompt</span>
+      <div class="code" style="height:500px">
+        <span class="c">// what we actually gave it</span>
+        <div class="ph">Paste a real prompt from the project, covering:<br>· stack + framework<br>· component library<br>· naming conventions<br>· design tokens<br>· accessibility requirements</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-notes="[Fill in: your stack and AI tools; how you fed it context (rules files, style guides, example components, docs); how you reviewed AI-written code — did every PR get human review?; any time-saving numbers.]">
+  <div class="kicker">How we worked</div>
+  <div class="row">
+    <div class="col card"><div class="n">Stack &amp; tools</div><div class="ph" style="height:250px">Stack + AI tools used, e.g. Claude Code, Cursor, Copilot</div></div>
+    <div class="col card"><div class="n">Feeding context</div><div class="ph" style="height:250px">Rules files, style guides, example components, docs</div></div>
+    <div class="col card"><div class="n">Review</div><div class="ph" style="height:250px">How AI code was reviewed. Human review on every PR?</div></div>
+    <div class="col card"><div class="n">Time saved</div><div class="ph" style="height:250px;font-size:40px;font-weight:800;font-family:Manrope">__ hrs<br><span style="font-size:20px;font-weight:400;font-family:Inter">any numbers you can share</span></div></div>
+  </div>
+</section>
+
+<section class="slide accent" data-notes="Line to land.">
+  <p class="quote">The quality of what comes out depends almost entirely on the context you put in.</p>
+</section>
+
+<!-- ================= 4. USERS ================= -->
+<section class="slide dark sec" data-notes="Section 4: AI doesn't know your users.">
+  <div class="num">04</div>
+  <h1>AI doesn't know your <em>users.</em></h1>
+</section>
+
+<section class="slide dark" data-notes="In health and wellness, the person using your site might be a stressed parent, on a cracked phone, at 2am. AI can audit a page. It can't be that person.">
+  <div class="kicker">In health &amp; wellness, your user might be</div>
+  <div class="lines">
+    <div class="frag" data-f="1">a stressed parent,</div>
+    <div class="frag" data-f="2">on a cracked phone,</div>
+    <div class="frag" data-f="3"><em>at 2am.</em></div>
+  </div>
+  <p class="sub frag" data-f="4" style="font-size:34px;margin-top:44px">AI can audit a page. It can't <em>be</em> that person.</p>
+</section>
+
+<section class="slide" data-notes="[Fill in: what AI did (audits, test generation, performance, cross-browser), what you did by hand (user testing, screen readers, tone review, privacy), and measurable results.]">
+  <div class="row">
+    <div class="col"><div class="label">What AI did</div><div class="ph" style="height:200px">e.g. accessibility audits, test generation, performance suggestions, cross-browser checks</div></div>
+    <div class="col"><div class="label">What we did by hand</div><div class="ph" style="height:200px">e.g. real user testing, screen reader testing, tone review with the client, privacy considerations</div></div>
+  </div>
+  <div class="label mt">Results</div>
+  <div class="row">
+    <div class="col stat"><div class="ph">__ / 100</div><div class="label">Lighthouse</div></div>
+    <div class="col stat"><div class="ph">WCAG __</div><div class="label">Accessibility level</div></div>
+    <div class="col stat"><div class="ph">__ s</div><div class="label">Load time</div></div>
+  </div>
+</section>
+
+<section class="slide accent" data-notes="Line to land.">
+  <p class="quote">AI can tell you if a site is accessible. Only people can tell you if it feels <span style="text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px">safe.</span></p>
+</section>
+
+<!-- ================= TAKEAWAYS ================= -->
+<section class="slide" data-notes="So if you take nothing else away from today, take these. [Reveal one at a time.] Context in, quality out. AI drafts, humans decide. Treat AI like a brilliant junior who's read every book on the web but has never met your client. Review everything. — Reminder to self: adjust these once the body is complete so each ties back to a real story you told.">
+  <div class="kicker">If you take nothing else away</div>
+  <div class="row" style="gap:28px">
+    <div class="col card frag" data-f="1"><div class="n">01</div><h3>Context in, quality out.</h3><p>Give AI your client, your standards, your codebase, your users. It can't guess them.</p></div>
+    <div class="col card frag" data-f="2"><div class="n">02</div><h3>AI drafts, humans decide.</h3><p>Explore fast, then apply your judgement ruthlessly.</p></div>
+    <div class="col card frag" data-f="3"><div class="n">03</div><h3>A brilliant junior.</h3><p>It's read every book on the web, but has never met your client.</p></div>
+    <div class="col card frag" data-f="4"><div class="n">04</div><h3>Review everything.</h3><p>Fast output is only valuable if it's right.</p></div>
+  </div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="slide" data-notes="So, back to where we started. Anyone can build a website. That's true, and it's not going to change. But nobody could have built this website with a single prompt…">
+  <div class="row" style="align-items:center">
+    <div class="col" style="flex:.9">
+      <div class="kicker">Back to where we started</div>
+      <h2 style="margin-bottom:24px">Anyone can build a website.</h2>
+      <p class="lead frag" data-f="1" style="font-size:40px">Nobody could have built <em>this one</em> with a single prompt.</p>
+    </div>
+    <div class="col" style="flex:1.2;display:flex;flex-direction:column;gap:24px">
+      <div class="ph img" style="height:360px">Belongside Families hero</div>
+      <div class="ph img" style="height:150px">Award</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-notes="…because the difference was never the AI. The difference was everything we knew that it didn't. Thank you.">
+  <h1 style="color:#a3a7b0;font-size:84px">The difference was never the AI.</h1>
+  <h1 class="frag" data-f="1" style="font-size:84px;margin-top:30px">It was everything we knew <em>that it didn't.</em></h1>
+</section>
+
+<section class="slide dark" data-notes="Thank you. [Open for Q&A if it's included in the 30 minutes.]">
+  <h1 style="font-size:150px">Thank you.</h1>
+  <p class="sub" style="font-size:34px;margin-bottom:50px">Questions?</p>
+  <div class="row">
+    <a class="col contact" href="mailto:hello@finnmiddleton.com"><div class="label">Email</div>hello@finnmiddleton.com</a>
+    <a class="col contact" href="https://www.linkedin.com/in/finnmiddleton/" target="_blank" rel="noopener"><div class="label">LinkedIn</div>linkedin.com/in/finnmiddleton</a>
+  </div>
+</section>
+
+</div>
+
+<div class="notes" id="notes"><b>Speaker notes</b><span id="notesText"></span></div>
+<div class="controls">
+  <span class="counter" id="counter"></span>
+  <button id="prevBtn" aria-label="Previous">←</button>
+  <button id="nextBtn" aria-label="Next">→</button>
+  <button id="notesBtn">Notes</button>
+  <button id="fsBtn" aria-label="Fullscreen">⛶</button>
+</div>
+
+<script>
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+const notes=document.getElementById('notes');
+let i=0,step=0;
+
+slides.forEach((s,k)=>{
+  const f=document.createElement('div');f.className='foot';
+  f.innerHTML='<span><b>AI</b> as a Build Partner</span><span>'+(k+1)+'</span>';
+  s.appendChild(f);
+});
+
+function steps(s){return [...new Set([...s.querySelectorAll('.frag')].map(e=>+e.dataset.f))].sort((a,b)=>a-b)}
+function render(){
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  const st=steps(slides[i]),lim=step?st[step-1]:0;
+  slides[i].querySelectorAll('.frag').forEach(e=>e.classList.toggle('in',+e.dataset.f<=lim));
+  document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';
+  document.getElementById('counter').textContent=(i+1)+' / '+slides.length;
+  document.getElementById('notesText').textContent=slides[i].dataset.notes||'';
+}
+function next(){const st=steps(slides[i]);if(step<st.length)step++;else if(i<slides.length-1){i++;step=0}render()}
+function prev(){if(step>0)step--;else if(i>0){i--;step=steps(slides[i]).length}render()}
+const toggleNotes=()=>notes.classList.toggle('show');
+const fs=()=>document.fullscreenElement?document.exitFullscreen():(document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen());
+
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+document.getElementById('nextBtn').onclick=next;
+document.getElementById('prevBtn').onclick=prev;
+document.getElementById('notesBtn').onclick=toggleNotes;
+document.getElementById('fsBtn').onclick=fs;
+document.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(['arrowright','pagedown',' ','enter'].includes(k)){e.preventDefault();next()}
+  else if(['arrowleft','pageup','backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='n')toggleNotes();
+  else if(k==='f')fs();
+  else if(k==='home'){i=0;step=0;render()}
+  else if(k==='end'){i=slides.length-1;step=0;render()}
+});
+let x0=null;
+document.addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)dx<0?next():prev();x0=null});
+setTimeout(()=>document.getElementById('help').style.opacity=0,6000);
+render();
+</script>
+</body>
+</html>

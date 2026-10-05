@@ -108,6 +108,12 @@ em{font-style:normal;color:var(--accent)}
 .prompt{display:flex;justify-content:flex-end}
 .prompt-text{max-width:1050px;background:var(--accent);color:#fff;font:500 34px/1.4 Inter;padding:32px 40px;border-radius:32px 32px 8px 32px;box-shadow:0 30px 60px -30px rgba(47,91,255,.55)}
 
+/* project steps */
+.steps{display:flex;flex-direction:column;align-items:stretch;margin-top:36px}
+.step{background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px 28px;font:700 26px Manrope;letter-spacing:-.01em;text-align:center}
+.step-arrow{position:relative;height:40px;width:2px;background:#b9b5ab;margin:0 auto}
+.step-arrow::after{content:"";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top:10px solid #b9b5ab;border-bottom:0}
+
 /* contact cards */
 .contact{display:block;text-decoration:none;color:var(--paper);border:2px solid #2c2f36;border-radius:20px;padding:28px 34px;font:700 32px Manrope;letter-spacing:-.01em;transition:border-color .2s,background .2s}
 .contact:hover{border-color:#8ea4ff;background:rgba(142,164,255,.06)}
@@ -194,12 +200,12 @@ html:fullscreen .controls,html:fullscreen .help{display:none}
     <div class="col" style="flex:.85">
       <div class="kicker">The project</div>
       <h2 style="margin-bottom:20px">Belongside Families</h2>
-      <div class="chips" style="flex-direction:column;align-items:flex-start">
-        <span>2025 · Kindred reaches out</span>
-        <span class="arrow" style="border:none;padding:0 22px">↓</span>
-        <span>Full rebrand + new website</span>
-        <span class="arrow" style="border:none;padding:0 22px">↓</span>
-        <span style="border-color:var(--accent);color:var(--accent)">Belongside Families · award winner</span>
+      <div class="steps">
+        <div class="step">2025 · Kindred reaches out</div>
+        <div class="step-arrow"></div>
+        <div class="step">Full rebrand + new website</div>
+        <div class="step-arrow"></div>
+        <div class="step">Belongside Families · award winner</div>
       </div>
     </div>
     <div class="col" style="flex:1.3"><div class="ph img" style="height:560px">Screenshot: Belongside Families hero section</div></div>

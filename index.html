@@ -104,6 +104,10 @@ em{font-style:normal;color:var(--accent)}
 .chartlabels{display:flex;justify-content:space-around;margin-top:14px}
 .chartlabels .label{width:360px;text-align:center;margin:0}
 
+/* prompt mockup */
+.prompt{display:flex;justify-content:flex-end}
+.prompt-text{max-width:1050px;background:var(--accent);color:#fff;font:500 34px/1.4 Inter;padding:32px 40px;border-radius:32px 32px 8px 32px;box-shadow:0 30px 60px -30px rgba(47,91,255,.55)}
+
 /* contact cards */
 .contact{display:block;text-decoration:none;color:var(--paper);border:2px solid #2c2f36;border-radius:20px;padding:28px 34px;font:700 32px Manrope;letter-spacing:-.01em;transition:border-color .2s,background .2s}
 .contact:hover{border-color:#8ea4ff;background:rgba(142,164,255,.06)}
@@ -138,7 +142,9 @@ html:fullscreen .controls,html:fullscreen .help{display:none}
 <!-- ================= HOOK ================= -->
 <section class="slide" data-notes="Today, AI can build a website like [CLICK FINGERS + press next] this. — The snap is your cue to advance: the word 'this' and the screenshot appear together.">
   <h1>Today, AI can build<br>a website like <span class="frag snap" data-f="1">this.</span></h1>
-  <div class="ph img frag mt" data-f="1" style="height:330px">Screenshot of the one-prompt website (or switch to a live demo here)</div>
+  <div class="prompt frag mt" data-f="1">
+    <div class="prompt-text">Please build me a modern website for a family support organisation. Don't make any mistakes.</div>
+  </div>
 </section>
 
 <section class="slide" data-notes="It takes one prompt, one message, and AI will hand you a working website. Honestly, anyone in this room could do it — and probably so could anyone's grandparents.">

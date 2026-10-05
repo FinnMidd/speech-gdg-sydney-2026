@@ -92,15 +92,15 @@ em{font-style:normal;color:var(--accent)}
 .speaker .role::before{content:"|";margin-right:22px;color:#55585f}
 
 /* baseline vs what you bring (bar chart) */
-.chart{position:relative;display:flex;align-items:flex-end;justify-content:space-around;height:460px;margin-top:30px;border-bottom:4px solid var(--ink)}
+.chart{position:relative;display:flex;align-items:flex-end;justify-content:space-around;height:400px;margin-top:0;border-bottom:4px solid var(--ink)}
 .chart .barwrap{width:240px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .chart .title{font:800 36px Manrope;letter-spacing:-.025em;margin-bottom:16px;text-align:center;white-space:nowrap}
 .chart .barwrap.b1 .title{color:var(--muted)}
 .chart .barwrap.b2 .title{color:var(--accent)}
 .chart .bar{width:150px;border-radius:16px 16px 0 0}
-.chart .base{height:140px;background:#ebe8e0;border:3px dashed #b9b5ab;border-bottom:none}
-.chart .bring{height:330px;background:var(--accent);box-shadow:0 24px 50px -20px rgba(47,91,255,.55)}
-.chart .guide{position:absolute;left:0;right:0;bottom:140px;border-top:4px dotted var(--ink);z-index:2;pointer-events:none}
+.chart .base{height:120px;background:#ebe8e0;border:3px dashed #b9b5ab;border-bottom:none}
+.chart .bring{height:290px;background:var(--accent);box-shadow:0 24px 50px -20px rgba(47,91,255,.55)}
+.chart .guide{position:absolute;left:0;right:0;bottom:120px;border-top:4px dotted var(--ink);z-index:2;pointer-events:none}
 .chartlabels{display:flex;justify-content:space-around;margin-top:14px}
 .chartlabels .label{width:360px;text-align:center;margin:0}
 
@@ -223,8 +223,7 @@ html:fullscreen .controls,html:fullscreen .help{display:none}
   </div>
 </section>
 
-<section class="slide" data-notes="That means if you want to take a website from the AI baseline to something above it, your job is to supply what AI doesn't know. [Press next to reveal the taller bar.] The short bar is the baseline — what anyone gets from one prompt. The tall bar is what you bring.">
-  <p class="lead">To get above the AI baseline, your job is to supply what AI <em>doesn't</em> know.</p>
+<section class="slide" data-notes="Start with the short bar: this is the AI baseline — what anyone gets from one prompt. [Press next.] The dotted line marks that baseline, and the tall bar is what you bring on top of it — your client, your standards, your codebase, your users. [Press next.] So to get above the AI baseline, your job is to supply what AI doesn't know.">
   <div class="chart">
     <div class="barwrap b1">
       <div class="title">AI Baseline</div>
@@ -234,12 +233,13 @@ html:fullscreen .controls,html:fullscreen .help{display:none}
       <div class="title">What you bring ↑</div>
       <div class="bar bring"></div>
     </div>
-    <div class="guide"></div>
+    <div class="guide frag" data-f="1"></div>
   </div>
   <div class="chartlabels">
     <div class="label">What anyone gets from one prompt</div>
     <div class="label frag" data-f="1">What lifts it above</div>
   </div>
+  <p class="lead frag" data-f="2" style="font-size:42px;margin-top:34px">To get above the AI baseline, your job is to supply what AI <em>doesn't</em> know.</p>
 </section>
 
 <section class="slide" data-notes="And over the course of this project, we found four things AI didn't know. [Reveal each one.] It doesn't know your client. It doesn't know your standards. It doesn't know your codebase. It doesn't know your users. Let's walk through the project and I'll show you how each one played out.">

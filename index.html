@@ -88,20 +88,21 @@ em{font-style:normal;color:var(--accent)}
 .title .subtitle{font:800 60px/1.15 Manrope;letter-spacing:-.025em;color:#a3a7b0;margin-top:22px;max-width:1340px}
 .speaker{display:flex;align-items:center;gap:22px;margin-top:80px;font:700 32px Manrope;letter-spacing:-.01em}
 .speaker::before{content:"";width:64px;height:4px;background:#8ea4ff;border-radius:2px}
+.speaker .role{font:500 28px Inter;color:#a3a7b0;margin-left:6px}
+.speaker .role::before{content:"|";margin-right:22px;color:#55585f}
 
-/* baseline vs what you bring */
-.split{display:flex;gap:40px;margin-top:56px;align-items:stretch}
-.split .side{flex:1;min-width:0;border-radius:22px;padding:38px 44px}
-.split .base{background:#ebe8e0;border:3px dashed #b9b5ab}
-.split .bring{background:var(--accent);color:#fff;box-shadow:0 24px 50px -20px rgba(47,91,255,.55)}
-.split .side .label{margin-bottom:10px}
-.split .bring .label{color:rgba(255,255,255,.75)}
-.split .side h3{font:800 44px Manrope;letter-spacing:-.025em;margin-bottom:22px}
-.split .base h3{color:var(--muted)}
-.split ul{list-style:none}
-.split li{font:600 26px Inter;padding:12px 0;border-top:2px solid rgba(0,0,0,.08)}
-.split .bring li{border-top-color:rgba(255,255,255,.22)}
-.split .base li{color:#4c5059}
+/* baseline vs what you bring (bar chart) */
+.chart{position:relative;display:flex;align-items:flex-end;justify-content:space-around;height:460px;margin-top:30px;border-bottom:4px solid var(--ink)}
+.chart .barwrap{width:240px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.chart .title{font:800 36px Manrope;letter-spacing:-.025em;margin-bottom:16px;text-align:center;white-space:nowrap}
+.chart .barwrap.b1 .title{color:var(--muted)}
+.chart .barwrap.b2 .title{color:var(--accent)}
+.chart .bar{width:150px;border-radius:16px 16px 0 0}
+.chart .base{height:140px;background:#ebe8e0;border:3px dashed #b9b5ab;border-bottom:none}
+.chart .bring{height:330px;background:var(--accent);box-shadow:0 24px 50px -20px rgba(47,91,255,.55)}
+.chart .guide{position:absolute;left:0;right:0;bottom:140px;border-top:4px dotted var(--ink);z-index:2;pointer-events:none}
+.chartlabels{display:flex;justify-content:space-around;margin-top:14px}
+.chartlabels .label{width:360px;text-align:center;margin:0}
 
 /* contact cards */
 .contact{display:block;text-decoration:none;color:var(--paper);border:2px solid #2c2f36;border-radius:20px;padding:28px 34px;font:700 32px Manrope;letter-spacing:-.01em;transition:border-color .2s,background .2s}
@@ -130,7 +131,7 @@ em{font-style:normal;color:var(--accent)}
 <section class="slide dark title" data-notes="Title slide. Leave this up while people settle in, then advance to the hook.">
   <h1>AI as a Build Partner:</h1>
   <p class="subtitle">How We Shipped an <em>Award-Winning</em> Website</p>
-  <div class="speaker">Finn Middleton</div>
+  <div class="speaker">Finn Middleton<span class="role">Full-stack Developer / Project Manager · Jala Design</span></div>
 </section>
 
 <!-- ================= HOOK ================= -->
@@ -208,28 +209,22 @@ em{font-style:normal;color:var(--accent)}
   </div>
 </section>
 
-<section class="slide" data-notes="That means if you want to take a website from the AI baseline to something above it, your job is to supply what AI doesn't know. [Press next to reveal the right column.] On the left is the baseline — what anyone gets from one prompt. On the right is what you bring.">
+<section class="slide" data-notes="That means if you want to take a website from the AI baseline to something above it, your job is to supply what AI doesn't know. [Press next to reveal the taller bar.] The short bar is the baseline — what anyone gets from one prompt. The tall bar is what you bring.">
   <p class="lead">To get above the AI baseline, your job is to supply what AI <em>doesn't</em> know.</p>
-  <div class="split">
-    <div class="side base">
-      <div class="label">What anyone gets from one prompt</div>
-      <h3>AI Baseline</h3>
-      <ul>
-        <li>The infrastructure</li>
-        <li>The frameworks</li>
-        <li>Basic design principles</li>
-      </ul>
+  <div class="chart">
+    <div class="barwrap b1">
+      <div class="title">AI Baseline</div>
+      <div class="bar base"></div>
     </div>
-    <div class="side bring frag" data-f="1">
-      <div class="label">What lifts it above</div>
-      <h3>What you bring ↑</h3>
-      <ul>
-        <li>Your client</li>
-        <li>Your standards</li>
-        <li>Your codebase</li>
-        <li>Your users</li>
-      </ul>
+    <div class="barwrap b2 frag" data-f="1">
+      <div class="title">What you bring ↑</div>
+      <div class="bar bring"></div>
     </div>
+    <div class="guide"></div>
+  </div>
+  <div class="chartlabels">
+    <div class="label">What anyone gets from one prompt</div>
+    <div class="label frag" data-f="1">What lifts it above</div>
   </div>
 </section>
 

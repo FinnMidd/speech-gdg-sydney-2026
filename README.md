@@ -2,6 +2,10 @@
 
 The slideshow for a talk by **Finn Middleton** at **GDG Sydney DevFest 2026**.
 
+## Status
+
+The talk has been delivered at GDG Sydney DevFest 2026 and was well received. This repository is kept as a record of the slides.
+
 ## About the talk
 
 Today, AI can build a website in minutes. So when the barrier to entry is that low, how do you build something that actually *stands out*?

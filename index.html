@@ -121,6 +121,33 @@ em{font-style:normal;color:var(--accent)}
 .contact:hover{border-color:#8ea4ff;background:rgba(142,164,255,.06)}
 .contact .label{margin-bottom:10px}
 
+/* infographics */
+.info{width:100%;height:auto;display:block;font-family:Manrope,sans-serif}
+.berg-item{background:#fff;border:2px solid var(--line);border-radius:16px;padding:20px 28px;font:700 30px Manrope;letter-spacing:-.01em}
+.berg-item small{display:block;font:800 15px Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.tiles{display:flex;gap:14px;margin-top:10px}
+.tiles .t{position:relative;flex:1;aspect-ratio:1;border-radius:18px;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 40px Manrope;color:var(--muted)}
+.tiles .t.win{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 24px 50px -20px rgba(47,91,255,.55)}
+.tiles .cover{position:absolute;inset:0;border-radius:16px;background:#e6e3da;color:#a09c92;display:flex;align-items:center;justify-content:center;font:800 40px Manrope}
+.bubbles{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:6px}
+.bubbles .b{width:215px;height:215px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font:800 24px/1.2 Manrope;color:var(--ink)}
+.bubbles .b.hl{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 24px 50px -20px rgba(47,91,255,.55)}
+.fit{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.fit i{aspect-ratio:1;border-radius:14px;background:#dfe5ff;border:2px solid #b8c5ff}
+.fit i.odd{border-radius:50%;background:#ffe3b8;border-color:var(--warn)}
+.fit i.ok{background:var(--accent);border-color:var(--accent)}
+.fitlist{list-style:none;margin-top:26px;font:600 28px/1.4 Inter}
+.fitlist li{display:flex;gap:16px;padding:6px 0}
+.fitlist li span{font-weight:800;color:var(--accent);width:28px}
+.fitlist li.no span{color:#d64545}
+
+.funnel{display:flex;flex-direction:column;gap:16px}
+.fr{display:flex;align-items:center;gap:28px}
+.fr span{width:290px;font:700 26px Manrope;letter-spacing:-.01em}
+.fb{height:70px;border-radius:14px;background:#9db3ff;display:flex;align-items:center;justify-content:flex-end;padding-right:20px;min-width:80px;font:800 30px Manrope;color:#121418}
+.fb.hl{background:var(--accent);color:#fff}
+.fr .fb{flex:none;max-width:1030px}
+
 /* UI chrome */
 .progress{position:fixed;top:0;left:0;height:4px;background:var(--accent);transition:width .4s ease;z-index:20}
 .controls{position:fixed;bottom:16px;right:18px;display:flex;gap:8px;align-items:center;z-index:20;opacity:.25;transition:opacity .25s}
@@ -242,7 +269,7 @@ html:fullscreen .controls,html:fullscreen .help{display:none}
   <p class="lead frag" data-f="2" style="font-size:42px;margin-top:34px">To get above the AI baseline, your job is to supply what AI <em>doesn't</em> know.</p>
 </section>
 
-<section class="slide" data-notes="And over the course of this project, we found four things AI didn't know. [Reveal each one.] It doesn't know your client. It doesn't know your standards. It doesn't know your codebase. It doesn't know your users. Let's walk through the project and I'll show you how each one played out.">
+<section class="slide" data-notes="And over the course of this project, we found four things AI didn't know. [Reveal each one.] It doesn't know your client. It doesn't know your standards. It doesn't know your codebase. It doesn't know your users. Let's take them one at a time.">
   <div class="kicker">Four things AI didn't know</div>
   <div class="list4">
     <div class="item frag" data-f="1"><span class="n">01</span><span>It doesn't know your <em>client.</em></span></div>
@@ -258,25 +285,31 @@ html:fullscreen .controls,html:fullscreen .help{display:none}
   <h1>AI doesn't know your <em>client.</em></h1>
 </section>
 
-<section class="slide" data-notes="AI can tell you what a health and wellness organisation typically looks like. It can't tell you who Belongside Families is, what their families are going through, or why they needed a new name. [Fill in: what AI did, and what your team/client brought that AI couldn't.]">
-  <p class="lead" style="font-size:42px">AI knows what a health &amp; wellness organisation <em>typically</em> looks like. It doesn't know who Belongside Families is, what their families are going through, or why they needed a new name.</p>
-  <div class="row mt">
-    <div class="col"><div class="label">What AI did</div><div class="ph" style="height:230px">e.g. summarising stakeholder workshops, competitor audits, research synthesis, naming or tagline brainstorming, tone-of-voice drafts</div></div>
-    <div class="col"><div class="label">What we brought</div><div class="ph" style="height:230px">e.g. conversations with families, staff interviews, knowing which language feels supportive vs clinical</div></div>
-  </div>
+<section class="slide" data-notes="AI doesn't know your client's requirements. It doesn't know what the thing has to do, the constraints it has to live within, or who has to sign it off. [Press next] And it doesn't know their goals: why the client wants this at all, and what success looks like for them.">
+  <div class="kicker">Two things AI can't see</div>
+  <p class="lead" style="font-size:66px">It doesn't know their <em>requirements.</em></p>
+  <p class="lead frag" data-f="1" style="font-size:66px;margin-top:16px">It doesn't know their <em>goals.</em></p>
 </section>
 
-<section class="slide" data-notes="One concrete moment. [Fill in: an AI-suggested name or tagline next to what you landed on, and why.]">
-  <div class="kicker">One concrete moment</div>
-  <div class="row">
-    <div class="col"><span class="tag bad">AI suggested</span><div class="ph" style="height:260px;font-size:30px">An AI-generated name or tagline option</div></div>
-    <div class="col"><span class="tag good">What we landed on</span><div class="ph" style="height:260px;font-size:30px">The final name / tagline</div></div>
+<section class="slide" data-notes="So what does that actually mean? Here's a handful of things about your client that AI has no way of knowing. Their brand guidelines. Their goals. Who they're trying to reach. Their accessibility standard and how they measure success. Their tone of voice, the projects they've done before, who they compete with, the internal politics, and who has to approve it. None of that is in the prompt unless you put it there.">
+  <div class="kicker">What does that mean?</div>
+  <div class="bubbles">
+    <div class="b">Brand guidelines</div>
+    <div class="b hl">Client's goals</div>
+    <div class="b">Target audience</div>
+    <div class="b">Accessibility standard</div>
+    <div class="b">Success metrics</div>
+    <div class="b">Tone of voice</div>
+    <div class="b">Past projects</div>
+    <div class="b">Competitors</div>
+    <div class="b">Internal politics</div>
+    <div class="b">Approval process</div>
   </div>
-  <div class="ph mt" style="padding:24px 28px">Why: what the client's story told you that AI couldn't</div>
+  <p class="sub" style="font-size:32px">None of it is in the prompt unless <em>you</em> put it there.</p>
 </section>
 
 <section class="slide accent" data-notes="Line to land — say it slowly, then pause.">
-  <p class="quote">AI gave us a hundred options. The client's story is what told us which one was right.</p>
+  <p class="quote">AI can build exactly what was asked. Only you know what it was for.</p>
 </section>
 
 <!-- ================= 2. STANDARDS ================= -->
@@ -285,28 +318,37 @@ html:fullscreen .controls,html:fullscreen .help{display:none}
   <h1>AI doesn't know your <em>standards.</em></h1>
 </section>
 
+<section class="slide" data-notes="Three kinds of standards AI doesn't know. Design standards: your spacing, your type, what 'polished' means to you. [Press next] Accessibility standards: the contrast ratios, keyboard support and WCAG level you hold yourself to. [Press next] And code standards: your conventions, your testing, your review process. It will happily guess at all three. But a guess is just the average again.">
+  <div class="kicker">Three things AI can't see</div>
+  <p class="lead" style="font-size:60px">It doesn't know your <em>design standards.</em></p>
+  <p class="lead frag" data-f="1" style="font-size:60px;margin-top:16px">It doesn't know your <em>accessibility standards.</em></p>
+  <p class="lead frag" data-f="2" style="font-size:60px;margin-top:16px">It doesn't know your <em>code standards.</em></p>
+</section>
+
 <section class="slide" data-notes="Ask AI to design a website and you get the average of the internet. That's fine — but 'fine' doesn't win awards.">
   <p class="lead" style="font-size:60px">Ask AI to design a website and you get <em>the average of the internet.</em></p>
   <p class="lead frag mt" data-f="1" style="font-size:60px;color:var(--muted)">That's fine. But "fine" doesn't win awards.</p>
 </section>
 
-<section class="slide" data-notes="Remember the website I built in one message at the start? Here it is next to the real thing. [Fill in: walk through two or three specific differences on screen, e.g. typography, imagery, layout, micro-interactions, warmth.]">
-  <div class="row">
-    <div class="col"><span class="tag bad">One prompt</span><div class="ph img" style="height:440px">Screenshot: the one-prompt website from the hook</div></div>
-    <div class="col"><span class="tag good">Belongside Families</span><img class="shot" src="assets/belongside-hero.png" alt="Belongside Families website hero" style="height:440px"></div>
-  </div>
-  <div class="ph" style="margin-top:34px;padding:22px 28px">2–3 differences to call out, e.g. typography · imagery · layout · micro-interactions · warmth</div>
-</section>
-
-<section class="slide" data-notes="[Fill in: what AI did in design, and how your team raised the bar — what your standards were, what got rejected and why, who made the final calls.]">
-  <div class="row">
-    <div class="col"><div class="label">What AI did</div><div class="ph" style="height:400px">e.g. moodboard exploration, layout variations, draft copy, placeholder imagery, rapid prototyping</div></div>
-    <div class="col"><div class="label">How we raised the bar</div><div class="ph" style="height:400px">Your team's standards. What got rejected and why. Who made the final calls.</div></div>
-  </div>
-</section>
-
-<section class="slide accent" data-notes="Line to land.">
-  <p class="quote">AI is a fantastic way to see ten options quickly. Taste is knowing which nine to throw away.</p>
+<section class="slide" data-notes="Think of every website ever made as a bell curve. Most sit in the middle. AI learned from all of it, so a single prompt lands right on the peak, the most likely answer. [Press next] Work worth remembering sits out in the thin tail on the right. [Press next] What pulls you out of the middle is a set of standards, and AI doesn't know yours.">
+  <div class="kicker">Why average is the default</div>
+  <svg class="info" viewBox="0 0 1340 410" role="img" aria-label="Bell curve: one prompt lands at the peak, standout work lives in the far tail">
+    <path d="M40,340 C220,340 320,70 520,70 C720,70 820,340 1000,340 L1300,340 Z" fill="#e4e9ff" stroke="#2f5bff" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="40" y1="340" x2="1300" y2="340" stroke="#121418" stroke-width="4"/>
+    <g class="frag" data-f="1">
+      <circle cx="520" cy="70" r="16" fill="#2f5bff"/>
+      <text x="520" y="36" text-anchor="middle" font-size="28" font-weight="800" fill="#121418">One prompt lands here</text>
+    </g>
+    <g class="frag" data-f="2">
+      <line x1="1140" y1="215" x2="1140" y2="340" stroke="#2f5bff" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>
+      <circle cx="1140" cy="340" r="16" fill="#2f5bff"/>
+      <text x="1140" y="172" text-anchor="middle" font-size="28" font-weight="800" fill="#2f5bff">Where standout</text>
+      <text x="1140" y="204" text-anchor="middle" font-size="28" font-weight="800" fill="#2f5bff">work lives</text>
+    </g>
+    <text x="40" y="384" font-size="20" font-weight="800" letter-spacing="3" fill="#6b6f78">COMMON</text>
+    <text x="1300" y="384" text-anchor="end" font-size="20" font-weight="800" letter-spacing="3" fill="#6b6f78">RARE</text>
+  </svg>
+  <p class="lead frag" data-f="3" style="font-size:40px;margin-top:22px">What pulls you out of the middle is a set of <em>standards.</em></p>
 </section>
 
 <!-- ================= 3. CODEBASE ================= -->
@@ -315,37 +357,49 @@ html:fullscreen .controls,html:fullscreen .help{display:none}
   <h1>AI doesn't know your <em>codebase.</em></h1>
 </section>
 
+<section class="slide" data-notes="Three things AI doesn't know about your codebase. Your preferred frameworks: what you build with, and what you'd never reach for. [Press next] Your desired architecture: how the pieces are meant to fit together. [Press next] And your preferred conventions: how you name things, structure files and write code on your team.">
+  <div class="kicker">Three things AI can't see</div>
+  <p class="lead" style="font-size:60px">It doesn't know your <em>frameworks.</em></p>
+  <p class="lead frag" data-f="1" style="font-size:60px;margin-top:16px">It doesn't know your <em>architecture.</em></p>
+  <p class="lead frag" data-f="2" style="font-size:60px;margin-top:16px">It doesn't know your <em>conventions.</em></p>
+</section>
+
 <section class="slide" data-notes="Out of the box, AI writes code that works, but doesn't fit. The difference comes from the context you give it.">
   <p class="lead" style="font-size:62px">Out of the box, AI writes code that <em>works</em>…</p>
   <p class="lead frag" data-f="1" style="font-size:62px;margin-top:16px">but doesn't <em>fit.</em></p>
   <p class="sub frag" data-f="2" style="font-size:32px">The difference is the context you give it.</p>
 </section>
 
-<section class="slide" data-notes="Here are two prompts side by side. [Fill in: a real lazy prompt, and a real context-rich prompt from the project including stack, component library, naming conventions, design tokens and accessibility requirements.]">
-  <div class="row" style="height:560px">
-    <div class="col" style="flex:.8"><span class="tag bad">Vague prompt</span>
-      <div class="code" style="height:500px">
-        <span class="c">// what most people type</span><br>
-        "Build a contact form."
-        <div class="ph">Swap in a real lazy prompt</div>
-      </div>
+<section class="slide" data-notes="Picture your codebase as a tidy grid, every piece built the same way. Ask AI with no context and you get a piece that does the job, but it's a different shape: different naming, different patterns, helpers you already had, reinvented. [Press next] Give it context and the new piece slots straight in.">
+  <div class="row" style="gap:44px">
+    <div class="col">
+      <span class="tag bad">No context</span>
+      <div class="fit"><i></i><i></i><i></i><i></i><i></i><i></i><i class="odd"></i><i></i><i></i><i></i></div>
+      <ul class="fitlist">
+        <li><span>✓</span> It works</li>
+        <li class="no"><span>✗</span> Different naming</li>
+        <li class="no"><span>✗</span> Reinvents what already exists</li>
+      </ul>
     </div>
-    <div class="col frag" data-f="1" style="flex:1.2"><span class="tag good">Context-rich prompt</span>
-      <div class="code" style="height:500px">
-        <span class="c">// what we actually gave it</span>
-        <div class="ph">Paste a real prompt from the project, covering:<br>· stack + framework<br>· component library<br>· naming conventions<br>· design tokens<br>· accessibility requirements</div>
-      </div>
+    <div class="col frag" data-f="1">
+      <span class="tag good">With context</span>
+      <div class="fit"><i></i><i></i><i></i><i></i><i></i><i></i><i class="ok"></i><i></i><i></i><i></i></div>
+      <ul class="fitlist">
+        <li><span>✓</span> It works</li>
+        <li><span>✓</span> Same naming &amp; patterns</li>
+        <li><span>✓</span> Reuses what's already there</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="slide" data-notes="[Fill in: your stack and AI tools; how you fed it context (rules files, style guides, example components, docs); how you reviewed AI-written code — did every PR get human review?; any time-saving numbers.]">
-  <div class="kicker">How we worked</div>
-  <div class="row">
-    <div class="col card"><div class="n">Stack &amp; tools</div><div class="ph" style="height:250px">Stack + AI tools used, e.g. Claude Code, Cursor, Copilot</div></div>
-    <div class="col card"><div class="n">Feeding context</div><div class="ph" style="height:250px">Rules files, style guides, example components, docs</div></div>
-    <div class="col card"><div class="n">Review</div><div class="ph" style="height:250px">How AI code was reviewed. Human review on every PR?</div></div>
-    <div class="col card"><div class="n">Time saved</div><div class="ph" style="height:250px;font-size:40px;font-weight:800;font-family:Manrope">__ hrs<br><span style="font-size:20px;font-weight:400;font-family:Inter">any numbers you can share</span></div></div>
+<section class="slide" data-notes="So what is 'context'? Treat the AI like a new hire on day one. You wouldn't say 'go build a feature' and walk away. You'd show them where things live, how you name things, what good looks like, and what's off-limits. Do the same for AI, ideally written down once so it's used every time.">
+  <div class="kicker">Brief it like a new hire on day one</div>
+  <div class="row" style="gap:28px">
+    <div class="col card frag" data-f="1"><div class="n">01</div><h3>Where things live</h3><p>Your stack, folder structure and the libraries you already use.</p></div>
+    <div class="col card frag" data-f="2"><div class="n">02</div><h3>How we name things</h3><p>Conventions, patterns and the way your team writes code.</p></div>
+    <div class="col card frag" data-f="3"><div class="n">03</div><h3>What good looks like</h3><p>An existing example to copy, not a description to interpret.</p></div>
+    <div class="col card frag" data-f="4"><div class="n">04</div><h3>What's off-limits</h3><p>The rules, shortcuts and dependencies you never want.</p></div>
   </div>
 </section>
 
@@ -359,37 +413,32 @@ html:fullscreen .controls,html:fullscreen .help{display:none}
   <h1>AI doesn't know your <em>users.</em></h1>
 </section>
 
-<section class="slide dark" data-notes="In health and wellness, the person using your site might be a stressed parent, on a cracked phone, at 2am. AI can audit a page. It can't be that person.">
-  <div class="kicker">In health &amp; wellness, your user might be</div>
-  <div class="lines">
-    <div class="frag" data-f="1">a stressed parent,</div>
-    <div class="frag" data-f="2">on a cracked phone,</div>
-    <div class="frag" data-f="3"><em>at 2am.</em></div>
-  </div>
-  <p class="sub frag" data-f="4" style="font-size:34px;margin-top:44px">AI can audit a page. It can't <em>be</em> that person.</p>
+<section class="slide" data-notes="Three things AI doesn't know about your users. How they'll actually interact with the site: what they click, what they skip, where they get stuck. [Press next] What converts: what actually gets them to sign up, buy or get in touch. [Press next] And what the audience wants, as opposed to what we assume they want.">
+  <div class="kicker">Three things AI can't see</div>
+  <p class="lead" style="font-size:60px">How people will <em>interact</em> with it.</p>
+  <p class="lead frag" data-f="1" style="font-size:60px;margin-top:16px">What actually <em>converts.</em></p>
+  <p class="lead frag" data-f="2" style="font-size:60px;margin-top:16px">What the audience <em>really wants.</em></p>
 </section>
 
-<section class="slide" data-notes="[Fill in: what AI did (audits, test generation, performance, cross-browser), what you did by hand (user testing, screen readers, tone review, privacy), and measurable results.]">
-  <div class="row">
-    <div class="col"><div class="label">What AI did</div><div class="ph" style="height:200px">e.g. accessibility audits, test generation, performance suggestions, cross-browser checks</div></div>
-    <div class="col"><div class="label">What we did by hand</div><div class="ph" style="height:200px">e.g. real user testing, screen reader testing, tone review with the client, privacy considerations</div></div>
+<section class="slide" data-notes="So where does that knowledge come from? Not from the model. To learn how people interact, you watch them: recordings, heatmaps, scroll depth. To learn what converts, you test: two headlines, two buttons, see which wins. To learn what the audience wants, you ask them: interviews, support questions, what they search for. Then you feed what you learn back to the AI.">
+  <div class="kicker">Where that knowledge comes from</div>
+  <div class="row" style="gap:28px">
+    <div class="col card frag" data-f="1"><div class="n">How they interact</div><h3>Watch them.</h3><p>Session recordings, heatmaps and scroll depth show what people really do.</p></div>
+    <div class="col card frag" data-f="2"><div class="n">What converts</div><h3>Test it.</h3><p>Two headlines, two buttons. Let real behaviour pick the winner.</p></div>
+    <div class="col card frag" data-f="3"><div class="n">What they want</div><h3>Ask them.</h3><p>Interviews, support questions and search terms tell you what matters.</p></div>
   </div>
-  <div class="label mt">Results</div>
-  <div class="row">
-    <div class="col stat"><div class="ph">__ / 100</div><div class="label">Lighthouse</div></div>
-    <div class="col stat"><div class="ph">WCAG __</div><div class="label">Accessibility level</div></div>
-    <div class="col stat"><div class="ph">__ s</div><div class="label">Load time</div></div>
-  </div>
+  <p class="sub frag" data-f="4" style="font-size:32px">Then feed what you learn <em>back into</em> the AI.</p>
 </section>
 
 <section class="slide accent" data-notes="Line to land.">
-  <p class="quote">AI can tell you if a site is accessible. Only people can tell you if it feels <span style="text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px">safe.</span></p>
+  <p class="quote">AI can design the page. Only your users can tell you what works.</p>
 </section>
+
 
 <!-- ================= TAKEAWAYS ================= -->
 <section class="slide" data-notes="So if you take nothing else away from today, take these. [Reveal one at a time.] Context in, quality out. AI drafts, humans decide. Treat AI like a brilliant junior who's read every book on the web but has never met your client. Review everything. — Reminder to self: adjust these once the body is complete so each ties back to a real story you told.">
   <div class="kicker">If you take nothing else away</div>
-  <div class="row" style="gap:28px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
     <div class="col card frag" data-f="1"><div class="n">01</div><h3>Context in, quality out.</h3><p>Give AI your client, your standards, your codebase, your users. It can't guess them.</p></div>
     <div class="col card frag" data-f="2"><div class="n">02</div><h3>AI drafts, humans decide.</h3><p>Explore fast, then apply your judgement ruthlessly.</p></div>
     <div class="col card frag" data-f="3"><div class="n">03</div><h3>A brilliant junior.</h3><p>It's read every book on the web, but has never met your client.</p></div>
@@ -398,25 +447,6 @@ html:fullscreen .controls,html:fullscreen .help{display:none}
 </section>
 
 <!-- ================= CLOSE ================= -->
-<section class="slide" data-notes="So, back to where we started. Anyone can build a website. That's true, and it's not going to change. But nobody could have built this website with a single prompt…">
-  <div class="row" style="align-items:center">
-    <div class="col" style="flex:.9">
-      <div class="kicker">Back to where we started</div>
-      <h2 style="margin-bottom:24px">Anyone can build a website.</h2>
-      <p class="lead frag" data-f="1" style="font-size:40px">Nobody could have built <em>this one</em> with a single prompt.</p>
-    </div>
-    <div class="col" style="flex:1.2;display:flex;gap:24px;align-items:center">
-      <img class="shot" src="assets/belongside-hero.png" alt="Belongside Families website hero" style="height:420px;flex:1.3 1 0;min-width:0">
-      <img class="shot" src="assets/awa_belongside.webp" alt="Australian Web Awards 2026 winner trophy" style="height:420px;flex:1 1 0;min-width:0">
-    </div>
-  </div>
-</section>
-
-<section class="slide dark" data-notes="…because the difference was never the AI. The difference was everything we knew that it didn't. Thank you.">
-  <h1 style="color:#a3a7b0;font-size:84px">The difference was never the AI.</h1>
-  <h1 class="frag" data-f="1" style="font-size:84px;margin-top:30px">It was everything we knew <em>that it didn't.</em></h1>
-</section>
-
 <section class="slide dark" data-notes="Thank you. [Open for Q&A if it's included in the 30 minutes.]">
   <h1 style="font-size:150px">Thank you.</h1>
   <p class="sub" style="font-size:34px;margin-bottom:50px">Questions?</p>

@@ -2,6 +2,8 @@
 
 The slideshow for a talk by **Finn Middleton** at **GDG Sydney DevFest 2026**.
 
+![Title slide: AI as a Build Partner: How We Shipped an Award-Winning Website, by Finn Middleton](assets/title-slide.png)
+
 ## Status
 
 The talk has been delivered at GDG Sydney DevFest 2026 and was well received. This repository is kept as a record of the slides.

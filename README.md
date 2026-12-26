@@ -1,18 +1,18 @@
 # AI as a Build Partner: How We Shipped an Award-Winning Website
 
-The slideshow for a talk by **Finn Middleton** at **GDG Sydney DevFest 2026**.
+The slideshow for a talk by **Finn Middleton** at **GDG DevFest Sydney 2026**.
 
 ![Title slide: AI as a Build Partner: How We Shipped an Award-Winning Website, by Finn Middleton](assets/title-slide.png)
 
 ## Status
 
-The talk has been delivered at GDG Sydney DevFest 2026 and was well received. This repository is kept as a record of the slides.
+The talk was delivered at [DevFest Sydney 2026](https://devfest.gdgsydney.com/speakers/finn-middleton), run by GDG Sydney, and was well received. This repository is kept as a record of the slides.
 
 ## About the talk
 
 Today, AI can build a website in minutes. So when the barrier to entry is that low, how do you build something that actually *stands out*?
 
-This talk tells the story of **Belongside Families**, a site that won **Best Australian Website in Health & Wellness**, and what it taught us about working with AI as a build partner rather than a replacement.
+This talk tells the story of **Belongside Families**, a site that won **Health & Wellness Website of the Year** at the Australian Web Awards, and what it taught us about working with AI as a build partner rather than a replacement.
 
 The core idea: AI knows the web, but it doesn't know your client, your standards, your codebase or your users. Those are the things you bring, and they make the difference.
 
@@ -33,4 +33,4 @@ A single-page, browser-based deck of around 30 slides. Open `index.html` in any 
 
 ## Speaker
 
-**Finn Middleton**. Slides and talk prepared for GDG Sydney DevFest 2026.
+**Finn Middleton**. Slides and talk prepared for GDG DevFest Sydney 2026.

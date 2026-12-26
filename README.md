@@ -27,6 +27,8 @@ The core idea: AI knows the web, but it doesn't know your client, your standards
 
 ## The slideshow
 
+![A selection of nine slides from the talk, including the opening question, the AI baseline chart, the four things AI doesn't know, and the key takeaways](assets/slides-preview.png)
+
 A single-page, browser-based deck of around 30 slides. Open `index.html` in any modern browser and present full screen. Advance with the right arrow, Space, Enter or Page Down.
 
 ## Speaker

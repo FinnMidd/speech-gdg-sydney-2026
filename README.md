@@ -23,7 +23,7 @@ The core idea: AI knows the web, but it doesn't know your client, your standards
 3. **A brilliant junior.** It has read every book on the web, but has never met your client.
 4. **Review everything.** Fast output is only valuable if it's right.
 
-> The difference was never the AI. It was everything we knew that it didn't.
+> AI will give you the *average* of the web. It takes knowing what standards to enforce & what ideas to pursue that makes the site worthy of an award.
 
 ## The slideshow
 
